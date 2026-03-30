@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scanseta – AI-Powered Drug Extraction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+      </svg>
+    </div>
+    <div class="nav-text">
+      <h1>Scanseta</h1>
+      <p>AI-Powered Drug Extraction</p>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 1 · UPLOAD
+  ════════════════════════════════════════ -->
+  <div class="screen active" id="screen-upload">
+    <div class="page">
+      <div class="page-header center">
+        <div class="badge">Step 1 · Upload Prescription</div>
+        <h2 class="page-title">Upload Your Prescription</h2>
+        <p class="page-sub">Upload a clear image of your prescription to automatically extract all drug names and get detailed information.</p>
+      </div>
+
+      <div class="upload-zone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/*" />
+        <div id="upload-default">
+          <div class="upload-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 16 12 12 8 16" />
+              <line x1="12" y1="12" x2="12" y2="21" />
+              <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3" />
+            </svg>
+          </div>
+          <h3>Click to upload</h3>
+          <p>or drag and drop your prescription here</p>
+          <div class="upload-meta">PNG, JPG, GIF up to 10MB</div>
+        </div>
+        <div id="upload-preview" class="hidden">
+          <img id="preview-img" class="preview-img" src="" alt="Prescription Preview" />
+          <p class="preview-name" id="file-name"></p>
+          <p class="preview-hint">Click to change image</p>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="extract-btn" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        Extract Drug Names
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 2 · LOADING
+  ════════════════════════════════════════ -->
+  <div class="screen" id="screen-loading">
+    <div class="page">
+      <div class="loading-wrap">
+        <div class="spinner-ring">
+          <div></div><div></div><div></div><div></div>
+        </div>
+        <h2 class="page-title">Analyzing Prescription…</h2>
+        <p class="page-sub">Our AI is scanning your prescription and identifying all medications. This takes just a moment.</p>
+        <div class="loading-steps">
+          <div class="load-step" id="ls1">🔍 Reading prescription image…</div>
+          <div class="load-step" id="ls2">🧠 Identifying drug names…</div>
+          <div class="load-step" id="ls3">✅ Compiling results…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 3 · RESULTS
+  ════════════════════════════════════════ -->
+  <div class="screen" id="screen-results">
+    <div class="page">
+      <div class="page-header center">
+        <div class="badge green">✓ Success</div>
+        <h2 class="page-title">Drugs Extracted!</h2>
+        <p class="page-sub">Found <strong>3</strong> drugs in your prescription.</p>
+      </div>
+
+      <div class="results-card">
+        <div class="drug-pill"><span class="drug-dot"></span>Aspirin</div>
+        <div class="drug-pill"><span class="drug-dot"></span>Paracetamol</div>
+        <div class="drug-pill"><span class="drug-dot"></span>Ibuprofen</div>
+      </div>
+
+      <button class="btn-primary" id="btn-view-details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        View Detailed Information
+      </button>
+      <button class="btn-outline" id="btn-extract-another">Extract Another Prescription</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 4 · DRUG DETAILS
+  ════════════════════════════════════════ -->
+  <div class="screen" id="screen-details">
+    <div class="page">
+      <button class="back-btn" data-target="screen-results">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Back
+      </button>
+      <div class="page-header">
+        <div class="badge">Step 4 · Drug Details</div>
+        <h2 class="page-title">Detailed Information</h2>
+        <p class="page-sub">Click on each drug to learn more about its uses and effects.</p>
+      </div>
+
+      <div class="drug-accordion" id="drug-accordion">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 5 · PHARMACY FINDER
+  ════════════════════════════════════════ -->
+  <div class="screen" id="screen-pharmacy">
+    <div class="page">
+      <button class="back-btn" data-target="screen-details">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Back
+      </button>
+      <div class="page-header">
+        <div class="badge purple">📍 Step 5 · Find Locations</div>
+        <h2 class="page-title" id="pharmacy-title">Where to Buy Aspirin</h2>
+        <p class="page-sub">3 pharmacy options available near you.</p>
+      </div>
+      <div class="pharmacy-list" id="pharmacy-list">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
